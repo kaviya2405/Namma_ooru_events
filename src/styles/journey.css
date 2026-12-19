@@ -1,0 +1,637 @@
+/* ———————————————————————————  CINEMATIC JOURNEY  ——————————————————————————— */
+.journey {
+  position: relative;
+  background: #0f0706;
+  color: var(--ivory);
+}
+.journey__anchor {
+  position: absolute;
+  top: 0;
+}
+.journey__pin {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.journey__stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0f0706;
+  --floor-a: #2a1210;
+  --floor-b: #0f0706;
+  --platform-top: #4f1c26;
+  --platform-front: #38111a;
+  --trim: #c5a05a;
+  --beam: #ffcf8a;
+}
+
+.journey__bg {
+  position: absolute;
+  inset: 0;
+}
+.journey__bg--wedding {
+  background:
+    radial-gradient(60% 55% at 60% 42%, rgba(200, 120, 60, 0.35), transparent 70%),
+    radial-gradient(120% 90% at 58% 40%, #5a1f2b 0%, #2a0e16 45%, #120707 100%);
+}
+.journey__bg--birthday {
+  background:
+    radial-gradient(50% 45% at 58% 40%, rgba(244, 201, 187, 0.28), transparent 70%),
+    radial-gradient(120% 90% at 58% 30%, #5a3a44 0%, #2b1820 50%, #110a0d 100%);
+}
+.journey__bg--corporate {
+  background:
+    radial-gradient(55% 45% at 58% 38%, rgba(140, 165, 220, 0.25), transparent 70%),
+    radial-gradient(120% 90% at 58% 35%, #1d2840 0%, #0c111d 55%, #06070b 100%);
+}
+.journey__bg--cultural {
+  background:
+    radial-gradient(55% 50% at 58% 42%, rgba(255, 170, 90, 0.28), transparent 70%),
+    radial-gradient(120% 90% at 58% 40%, #6a2318 0%, #2e0f0e 50%, #110606 100%);
+}
+.journey__bg--family {
+  background:
+    radial-gradient(45% 50% at 58% 45%, rgba(255, 200, 130, 0.32), transparent 70%),
+    radial-gradient(120% 90% at 58% 40%, #6b3a22 0%, #2c1510 50%, #110907 100%);
+}
+
+/* Light beams — colour follows the scene via --beam */
+.journey__beams {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.beam {
+  position: absolute;
+  top: -10%;
+  width: 34vw;
+  height: 120%;
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, var(--beam) 0%, transparent 78%);
+  opacity: 0.13;
+  transform-origin: 50% 0;
+  animation: beam-sway 9s ease-in-out infinite alternate;
+}
+.beam--1 {
+  left: 22%;
+  animation-delay: -2s;
+}
+.beam--2 {
+  left: 38%;
+  opacity: 0.09;
+  animation-duration: 12s;
+}
+.beam--3 {
+  left: 54%;
+  animation-delay: -5s;
+  animation-duration: 10s;
+}
+.beam--4 {
+  left: 66%;
+  opacity: 0.1;
+  animation-direction: alternate-reverse;
+}
+@keyframes beam-sway {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+/* The 16:10 art box all scenes are drawn into */
+.stage-art {
+  position: absolute;
+  left: 60%;
+  bottom: 0;
+  width: min(100%, 160vh);
+  width: min(100%, 160svh);
+  aspect-ratio: 16 / 10;
+  transform: translateX(-50%);
+}
+.stage-camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 42%;
+}
+.stage-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.scene-art {
+  position: absolute;
+  inset: 0;
+}
+.prop {
+  position: absolute;
+}
+.prop > svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.prop--clip {
+  overflow: hidden;
+}
+
+/* Photo mode: when a real photo is configured for a scene, hide that scene's illustration */
+.has-photo-wedding .scene-art--wedding,
+.has-photo-birthday .scene-art--birthday,
+.has-photo-corporate .scene-art--corporate,
+.has-photo-cultural .scene-art--cultural,
+.has-photo-family .scene-art--family {
+  display: none;
+}
+.journey__photo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.journey__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* LED wall (corporate) whose tiles flip into the cultural backdrop */
+.led-wall {
+  position: absolute;
+}
+.led-wall__glow {
+  position: absolute;
+  inset: -18% -12%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--beam) 40%, transparent), transparent);
+  opacity: 0.8;
+}
+.led-wall__grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 2px;
+  perspective: 1600px;
+}
+.led-tile {
+  position: relative;
+  perspective: 900px;
+}
+.led-tile__inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.led-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-repeat: no-repeat;
+}
+.led-face--back {
+  transform: rotateY(180deg);
+}
+.led-wall__sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.led-wall__sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 245, 220, 0.09), transparent);
+  animation: sheen 7s ease-in-out infinite;
+}
+@keyframes sheen {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(420%);
+  }
+}
+
+.journey__family {
+  position: absolute;
+  inset: 0;
+}
+
+.journey__particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.journey__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 100% at 55% 45%, transparent 55%, rgba(5, 2, 2, 0.6) 100%);
+}
+.journey__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(14, 6, 6, 0.82) 0%, rgba(14, 6, 6, 0.55) 30%, transparent 55%);
+}
+.journey__intro-veil {
+  position: absolute;
+  inset: 0;
+  background: #0b0505;
+  pointer-events: none;
+}
+
+/* Copy */
+.journey__copy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  padding: calc(var(--nav-h) + 20px) var(--gutter) 60px;
+  pointer-events: none;
+}
+.scene-copy {
+  grid-area: 1 / 1;
+  max-width: min(560px, 44vw);
+  pointer-events: auto;
+}
+.scene-copy__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+.scene-copy__num {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  padding-right: 16px;
+  border-right: 1px solid var(--gold-line);
+}
+.scene-copy__title {
+  margin: 22px 0 22px;
+  font-size: clamp(2.5rem, 5.2vw, 5.3rem);
+  line-height: 1;
+  font-weight: 500;
+  color: var(--ivory);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+}
+.scene-copy__title .accent {
+  color: #d9b874;
+}
+.scene-copy__body {
+  max-width: 44ch;
+  color: rgba(247, 240, 227, 0.82);
+  font-size: clamp(0.98rem, 1.1vw, 1.08rem);
+}
+.scene-copy__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 30px;
+  padding: 0;
+  list-style: none;
+}
+.scene-copy__tags li {
+  padding: 6px 12px;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  border: 1px solid rgba(197, 160, 90, 0.35);
+  background: rgba(20, 10, 8, 0.35);
+}
+
+/* Chapter rail */
+.journey__rail {
+  position: absolute;
+  right: clamp(16px, 2.6vw, 40px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+}
+.journey__rail ol {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.journey__rail button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-height: 24px;
+  color: var(--champagne);
+}
+.journey__rail-label {
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+.journey__rail-dot {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+  transition: background 0.4s, transform 0.4s var(--ease-out);
+}
+.journey__rail button:hover .journey__rail-label,
+.journey__rail button:focus-visible .journey__rail-label,
+.journey__rail button.is-active .journey__rail-label {
+  opacity: 1;
+  transform: none;
+}
+.journey__rail button.is-active .journey__rail-dot {
+  background: var(--gold);
+  transform: rotate(45deg) scale(1.35);
+}
+
+/* Curtain intro */
+.curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.curtain__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0 2px, transparent 2px 46px),
+    radial-gradient(140% 100% at 50% 0%, #6e2638, #3a111e 70%, #24090f);
+}
+.curtain__panel--l {
+  left: 0;
+  border-right: 1px solid var(--gold-line);
+}
+.curtain__panel--r {
+  right: 0;
+  border-left: 1px solid var(--gold-line);
+}
+.curtain__mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  color: var(--champagne);
+}
+.curtain__emblem {
+  width: 92px;
+  height: 92px;
+  margin-bottom: 18px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1;
+}
+.curtain__emblem circle:last-child {
+  fill: var(--gold);
+  stroke: none;
+}
+.curtain__word {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+.curtain__sub {
+  margin-top: 10px;
+  font-size: 0.72rem;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-left: 0.6em;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  pointer-events: none;
+  z-index: 3;
+}
+.scroll-cue__line {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(var(--gold), transparent);
+  transform-origin: top;
+  animation: cue 2.2s var(--ease-in-out) infinite;
+}
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* Ambient loops (paused off-screen) */
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 1.6s ease-in-out infinite alternate;
+}
+.flame-wrap:nth-child(2n) .flame {
+  animation-duration: 1.2s;
+  animation-delay: -0.4s;
+}
+@keyframes flicker {
+  0% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+  40% {
+    transform: scale(0.94, 1.08) skewX(-3deg);
+  }
+  100% {
+    transform: scale(1.04, 0.95) skewX(2deg);
+  }
+}
+.twinkle {
+  animation: twinkle 2.8s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.25;
+  }
+}
+.bob {
+  transform-box: fill-box;
+  animation: bob 5s ease-in-out infinite alternate;
+}
+.bob--1 {
+  animation-duration: 6.4s;
+  animation-delay: -2s;
+}
+.bob--2 {
+  animation-duration: 4.6s;
+  animation-delay: -1s;
+}
+@keyframes bob {
+  from {
+    transform: translateY(-8px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(8px) rotate(2deg);
+  }
+}
+.sway {
+  animation: sway 6s ease-in-out infinite alternate;
+}
+.sway--1 {
+  animation-duration: 7.5s;
+  animation-delay: -3s;
+}
+.sway--2 {
+  animation-duration: 5.2s;
+  animation-delay: -1.5s;
+}
+@keyframes sway {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+.boil {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: boil 2.4s ease-in-out infinite alternate;
+}
+@keyframes boil {
+  to {
+    transform: scale(1.06, 1.12);
+  }
+}
+.journey:not(.is-inview) *,
+.journey:not(.is-inview) *::after {
+  animation-play-state: paused !important;
+}
+
+/* ——— Tablet & mobile ——— */
+@media (max-width: 1080px) {
+  .scene-copy {
+    max-width: min(520px, 56vw);
+  }
+}
+@media (max-width: 820px) {
+  .stage-art {
+    left: 50%;
+    width: max(100%, 160vh);
+    width: max(100%, 125svh);
+    width: min(max(100%, 110svh), 200vw);
+  }
+  .journey__scrim {
+    background: linear-gradient(180deg, rgba(14, 6, 6, 0.88) 0%, rgba(14, 6, 6, 0.66) 38%, rgba(14, 6, 6, 0.1) 62%, transparent 75%);
+  }
+  .journey__copy {
+    align-items: start;
+    padding-top: calc(var(--nav-h) + 8px);
+  }
+  .scene-copy {
+    max-width: 100%;
+    padding-right: 34px;
+  }
+  .scene-copy__title {
+    font-size: clamp(2.2rem, 10vw, 3.2rem);
+    margin: 14px 0;
+  }
+  .scene-copy__body {
+    font-size: 0.95rem;
+  }
+  .scene-copy__tags {
+    margin: 14px 0 18px;
+  }
+  .scene-copy__tags {
+    display: none;
+  }
+  .scene-copy .btn {
+    min-height: 46px;
+    padding: 0 20px;
+    font-size: 0.7rem;
+  }
+  .scene-copy__body {
+    margin-bottom: 18px;
+  }
+  .journey__rail {
+    right: 10px;
+  }
+  .journey__rail-label {
+    display: none;
+  }
+  .beam {
+    width: 60vw;
+  }
+  .beam--2,
+  .beam--4 {
+    display: none;
+  }
+}
+@media (max-width: 820px) and (max-height: 700px) {
+  .scene-copy__tags {
+    display: none;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .scene-copy__title {
+    font-size: 2rem;
+    margin: 10px 0;
+  }
+  .scene-copy__tags,
+  .scene-copy__body {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam,
+  .flame,
+  .twinkle,
+  .bob,
+  .sway,
+  .boil,
+  .led-wall__sheen::after,
+  .scroll-cue__line {
+    animation: none !important;
+  }
+}

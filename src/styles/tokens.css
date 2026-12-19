@@ -1,0 +1,37 @@
+:root {
+  /* Brand palette (mandatory) */
+  --maroon: #581c2b;
+  --gold: #c5a05a;
+  --ivory: #f7f0e3;
+  --espresso: #241a17;
+  --terracotta: #a65f45;
+  --champagne: #e8d8b8;
+
+  /* Derived tones */
+  --maroon-deep: #3d1320;
+  --maroon-ink: #2a0e16;
+  --espresso-soft: #33261f;
+  --gold-soft: rgba(197, 160, 90, 0.35);
+  --gold-line: rgba(197, 160, 90, 0.55);
+  --ivory-dim: rgba(247, 240, 227, 0.72);
+  --ivory-faint: rgba(247, 240, 227, 0.14);
+  --text: var(--espresso);
+  --text-muted: #5f4f47;
+
+  --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --radius: 2px;
+  --container: 1240px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --nav-h: 76px;
+
+  --fs-display: clamp(2.6rem, 6.4vw, 6.2rem);
+  --fs-h2: clamp(2.3rem, 4.6vw, 4.4rem);
+  --fs-h3: clamp(1.45rem, 2vw, 1.85rem);
+  --fs-body: clamp(0.98rem, 1.05vw, 1.06rem);
+  --fs-small: 0.82rem;
+}
